@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AegisFlow AI - Real-Time AI Critical Decision Console</title>
+  <!-- SEO & Meta Tags -->
+  <meta name="description" content="AegisFlow AI: Real-Time streaming data analysis, anomaly detection, predictive mitigation sandbox, and automated incident response engine for high-stakes enterprise decisions.">
+  <meta name="theme-color" content="#070a13">
+  
+  <!-- Premium Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=Orbitron:wght@400;700;900&family=Fira+Code:wght@400;500;700&display=swap" rel="stylesheet">
+  
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+  
+  <!-- External Scripts (CDNs) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+  <script src="https://unpkg.com/lucide@latest" defer></script>
+</head>
+<body>
+
+  <!-- Audio Warning / Alert Element (Hidden, Synthesized via Web Audio API) -->
+
+  <!-- App Wrapper -->
+  <div class="app-container">
+    
+    <!-- HEADER BAR -->
+    <header class="app-header">
+      <div class="logo-area">
+        <div class="logo-glow-dot"></div>
+        <span class="logo-text">AEGISFLOW <span class="logo-subtext">AI</span></span>
+      </div>
+      
+      <div class="system-status-indicator" id="system-status-pill">
+        <div class="status-dot pulsing"></div>
+        <span id="system-status-text">SYSTEM SECURE</span>
+      </div>
+      
+      <div class="header-metrics">
+        <div class="header-metric-box">
+          <span class="metric-label">UPTIME</span>
+          <span class="metric-value font-mono" id="uptime-clock">00:00:00</span>
+        </div>
+        <div class="header-metric-box">
+          <span class="metric-label">GLOBAL RISK INDEX</span>
+          <span class="metric-value font-mono highlight-cyan" id="global-risk-index">12%</span>
+        </div>
+      </div>
+      
+      <div class="header-controls">
+        <button id="sound-toggle-btn" class="icon-button" title="Toggle Sound Effects">
+          <i data-lucide="volume-2"></i>
+        </button>
+        <button id="scenario-selector-trigger" class="btn btn-secondary flex items-center gap-2">
+          <i data-lucide="play-circle"></i> Trigger Scenario
+        </button>
+      </div>
+    </header>
+
+    <!-- MAIN DASHBOARD GRID -->
+    <main class="dashboard-grid">
+      
+      <!-- COLUMN 1: INGESTION & THREAT QUEUE -->
+      <section class="grid-panel panel-left flex-col gap-4">
+        
+        <!-- Live Ingestion Logs -->
+        <div class="card flex-1 flex-col overflow-hidden">
+          <div class="card-header justify-between">
+            <div class="flex items-center gap-2">
+              <i data-lucide="activity" class="icon-cyan"></i>
+              <h3>STREAMING EVENT INGESTION</h3>
+            </div>
+            <span class="badge badge-cyan font-mono" id="throughput-badge">852 req/s</span>
+          </div>
+          
+          <div class="live-log-container flex-1 font-mono" id="live-log-stream">
+            <!-- Simulated logs will flow here -->
+          </div>
+          
+          <div class="log-throughput-chart-container">
+            <canvas id="throughput-mini-chart"></canvas>
+          </div>
+        </div>
+        
+        <!-- Incident Queue -->
+        <div class="card min-h-[220px] flex-col overflow-hidden">
+          <div class="card-header justify-between">
+            <div class="flex items-center gap-2">
+              <i data-lucide="shield-alert" class="icon-yellow"></i>
+              <h3>ACTIVE RISK ANOMALIES</h3>
+            </div>
+            <span class="badge badge-red" id="incident-count-badge">0</span>
+          </div>
+          <div class="incident-list-container flex-1 overflow-y-auto" id="incident-list">
+            <div class="empty-state" id="incident-empty-state">
+              <i data-lucide="check-circle" class="icon-green lg-icon"></i>
+              <p>Zero active high-risk incidents detected</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- COLUMN 2: COMMAND CENTER & SANDBOX -->
+      <section class="grid-panel panel-center flex-col gap-4">
+        
+        <!-- Incident Overview & AI Analysis -->
+        <div class="card flex-1 flex-col overflow-hidden" id="command-center-card">
+          
+          <!-- State 1: No Incident Selected -->
+          <div class="empty-state flex-1 justify-center align-center" id="cc-empty-state">
+            <div class="pulsing-shield-container">
+              <i data-lucide="shield" class="icon-cyan shield-large"></i>
+            </div>
+            <h2>Aegis AI Monitoring System</h2>
+            <p>System operational. Select or trigger an incident from the left panel to open the decision support console.</p>
+            <button id="trigger-first-scenario-btn" class="btn btn-primary mt-4">
+              <i data-lucide="zap"></i> Simulate Cyber Attack Scenario
+            </button>
+          </div>
+          
+          <!-- State 2: Active Command Details -->
+          <div class="active-incident-details flex-col flex-1 hidden" id="cc-active-incident">
+            <div class="incident-top-bar">
+              <div class="title-details">
+                <span class="category-tag font-mono" id="incident-category-tag">SECURITY</span>
+                <h2 id="incident-title">API Gateway DDoS Flood</h2>
+              </div>
+              <div class="severity-badge-container">
+                <span class="badge badge-red-lg" id="incident-severity-badge">CRITICAL</span>
+              </div>
+            </div>
+            
+            <!-- AI Rationale Grid -->
+            <div class="ai-rationale-box">
+              <div class="ai-header">
+                <div class="flex items-center gap-2">
+                  <div class="ai-pulsing-node"></div>
+                  <h4>AI EXPLAINABILITY & DETECT RATIONALE</h4>
+                </div>
+                <div class="ai-confidence font-mono">
+                  CONFIDENCE: <span id="ai-confidence-score" class="highlight-purple">97.4%</span>
+                </div>
+              </div>
+              <p id="ai-summary-text" class="ai-summary">
+                Sudden distributed request spikes matching Mirai botnet signature targeting login endpoints. High IP entropy detected...
+              </p>
+              
+              <div class="indicators-grid" id="ai-indicators-grid">
+                <!-- Indicators dynamically inserted here -->
+              </div>
+            </div>
+            
+            <!-- Interactive Remediation Sandbox -->
+            <div class="remediation-sandbox">
+              <div class="sandbox-header justify-between">
+                <div class="flex items-center gap-2">
+                  <i data-lucide="sliders" class="icon-purple"></i>
+                  <h4>DECIDE: MITIGATION SANDBOX & PREDICTIVE SIMULATOR</h4>
+                </div>
+                <span class="badge badge-purple">SANDBOX INTERACTIVE</span>
+              </div>
+              
+              <div class="remediation-options-grid" id="remediation-plans-container">
+                <!-- Remediation strategy cards (Plans A, B, C) -->
+              </div>
+              
+              <div class="sandbox-sim-row mt-4">
+                <!-- Tuning Sliders -->
+                <div class="sandbox-sliders flex-col gap-3">
+                  <div class="slider-group">
+                    <div class="slider-label-row">
+                      <span>Block Sensitivity</span>
+                      <span id="val-slider-sensitivity" class="font-mono">75%</span>
+                    </div>
+                    <input type="range" id="slider-sensitivity" min="0" max="100" value="75" class="custom-range">
+                  </div>
+                  
+                  <div class="slider-group">
+                    <div class="slider-label-row">
+                      <span>Rate Limit Threshold</span>
+                      <span id="val-slider-throttle" class="font-mono">500 req/s</span>
+                    </div>
+                    <input type="range" id="slider-throttle" min="50" max="5000" step="50" value="500" class="custom-range">
+                  </div>
+                </div>
+                
+                <!-- Predictive Simulation Graph -->
+                <div class="sandbox-chart-container">
+                  <canvas id="prediction-radar-chart"></canvas>
+                </div>
+              </div>
+              
+              <!-- Execute Box -->
+              <div class="sandbox-actions">
+                <div class="simulation-impact-readout">
+                  <span>PREDICTED RISK REDUCTION: <strong class="text-green" id="pred-risk-reduc">-92%</strong></span>
+                  <span>OPEX IMPACT: <strong class="text-yellow" id="pred-cost-impact">+$35/hr</strong></span>
+                </div>
+                <button id="execute-runbook-btn" class="btn btn-primary btn-lg glow-btn">
+                  <i data-lucide="play"></i> RESPOND: EXECUTE AI DECISION
+                </button>
+              </div>
+            </div>
+            
+          </div>
+          
+        </div>
+      </section>
+
+      <!-- COLUMN 3: RESPONSE, LOGS & WORKFLOWS -->
+      <section class="grid-panel panel-right flex-col gap-4">
+        
+        <!-- Interactive Node Pipeline -->
+        <div class="card flex-1 flex-col overflow-hidden">
+          <div class="card-header justify-between">
+            <div class="flex items-center gap-2">
+              <i data-lucide="git-branch" class="icon-cyan"></i>
+              <h3>REAL-TIME AI ROUTING WORKFLOW</h3>
+            </div>
+            <span class="badge badge-cyan font-mono" id="pipeline-status-badge">PIPELINE ACTIVE</span>
+          </div>
+          
+          <div class="canvas-wrapper flex-1 relative">
+            <canvas id="pipeline-canvas"></canvas>
+          </div>
+          
+          <!-- Node Inspector panel -->
+          <div class="node-inspector font-mono" id="node-inspector-panel">
+            <span class="inspector-title">NODE INSPECTOR:</span>
+            <div id="inspector-content" class="text-slate-400">Click a node on the canvas to inspect AI properties, override states, or modify threshold values.</div>
+          </div>
+        </div>
+        
+        <!-- Execution Terminal Console -->
+        <div class="card h-[250px] flex-col overflow-hidden">
+          <div class="card-header justify-between">
+            <div class="flex items-center gap-2">
+              <i data-lucide="terminal" class="icon-green"></i>
+              <h3>ACTIVE RESPONSE RUNBOOK EXECUTION</h3>
+            </div>
+            <span class="badge badge-green" id="terminal-status-badge">IDLE</span>
+          </div>
+          <div class="terminal-body font-mono" id="runbook-terminal">
+            <div class="terminal-line text-slate-500">// Aegis Command Response terminal ready...</div>
+            <div class="terminal-line text-slate-500">// Standing by for mitigation trigger...</div>
+          </div>
+        </div>
+        
+      </section>
+
+    </main>
+
+    <!-- FOOTER PANEL -->
+    <footer class="app-footer flex items-center justify-between">
+      <div class="footer-left">
+        <span class="text-slate-400">AEGISFLOW REAL-TIME AI INCIDENT SYSTEM v1.4.2</span>
+      </div>
+      <div class="footer-center flex gap-4">
+        <span class="metric-stat"><i data-lucide="server" class="icon-cyan"></i> API Clusters: <strong id="cluster-count">48 Nodes</strong></span>
+        <span class="metric-stat"><i data-lucide="cpu" class="icon-purple"></i> AI Query Cost: <strong id="token-count">0.0016 / 1K</strong></span>
+        <span class="metric-stat"><i data-lucide="database" class="icon-yellow"></i> WAL Latency: <strong id="wal-latency">4.2 ms</strong></span>
+      </div>
+      <div class="footer-right">
+        <span class="badge badge-green">HEALTHY</span>
+      </div>
+    </footer>
+    
+  </div>
+
+  <!-- SCENARIO SELECTOR MODAL -->
+  <div id="scenario-modal" class="modal-backdrop hidden">
+    <div class="modal-container card">
+      <div class="card-header justify-between">
+        <h3>CHOOSE INCIDENT ATTACK SCENARIO</h3>
+        <button id="close-modal-btn" class="icon-button"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body flex-col gap-3" id="modal-scenarios-list">
+        <!-- Scenario trigger cards inserted dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Application Script -->
+  <script type="module" src="app.js"></script>
+</body>
+</html>
